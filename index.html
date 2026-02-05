@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeStats Ultra | Wealth Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside class="sidebar-premium">
+        <div class="side-brand">
+            <div class="brand-hex"><i class="fas fa-crown"></i></div>
+        </div>
+        <nav class="side-nav">
+            <div class="nav-indicator"></div>
+            <a href="#" class="nav-link active" onclick="moveIndicator(0)"><i class="fas fa-home-alt"></i></a>
+            <a href="#" class="nav-link" onclick="moveIndicator(1)"><i class="fas fa-chart-line"></i></a>
+            <a href="#" class="nav-link" onclick="moveIndicator(2)"><i class="fas fa-wallet"></i></a>
+            <a href="#" class="nav-link" onclick="moveIndicator(3)"><i class="fas fa-cog"></i></a>
+        </nav>
+        <div class="side-footer">
+            <button id="theme-toggle" class="util-btn"><i class="fas fa-moon"></i></button>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-text">
+                <h1>Painel de Inteligência Financeira</h1>
+                <p>Gestão estratégica e projeções de patrimônio</p>
+            </div>
+            <button class="btn-reset-premium" onclick="clearData()">
+                <i class="fas fa-power-off"></i> Resetar Sistema
+            </button>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="left-col">
+                <section class="glass-card animate-in">
+                    <h2 class="card-title"><i class="fas fa-money-bill-trend-up"></i> Ganhos Mensais</h2>
+                    <div class="field-group">
+                        <label>Renda Mensal Total (Líquida)</label>
+                        <div class="input-with-icon">
+                            <span>R$</span>
+                            <input type="number" class="inc-input" id="in-total" placeholder="0,00">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card animate-in" style="animation-delay: 0.1s;">
+                    <h2 class="card-title"><i class="fas fa-receipt"></i> Centro de Custos Detalhado</h2>
+                    <div class="inputs-subgrid">
+                        <div class="field"><label>Aluguel / Condomínio</label><input type="number" class="exp-input" data-cat="0" id="e-alu"></div>
+                        <div class="field"><label>Energia / Água / Net</label><input type="number" class="exp-input" data-cat="0" id="e-con"></div>
+                        <div class="field"><label>Alimentação (Mercado)</label><input type="number" class="exp-input" data-cat="0" id="e-ali"></div>
+                        <div class="field"><label>Lazer / Hobbies</label><input type="number" class="exp-input" data-cat="1" id="e-laz"></div>
+                        <div class="field"><label>Restaurantes</label><input type="number" class="exp-input" data-cat="1" id="e-res"></div>
+                        <div class="field"><label>Delivery (Apps)</label><input type="number" class="exp-input" data-cat="1" id="e-del"></div>
+                        <div class="field"><label>Assinaturas (Streaming)</label><input type="number" class="exp-input" data-cat="1" id="e-ass"></div>
+                        <div class="field"><label>Saúde / Farmácia</label><input type="number" class="exp-input" data-cat="2" id="e-sau"></div>
+                        <div class="field"><label>Academia / Bem-estar</label><input type="number" class="exp-input" data-cat="2" id="e-aca"></div>
+                        <div class="field"><label>Transporte (Uber/Bus)</label><input type="number" class="exp-input" data-cat="3" id="e-tra"></div>
+                        <div class="field"><label>Combustível</label><input type="number" class="exp-input" data-cat="3" id="e-com"></div>
+                        <div class="field"><label>Educação / Cursos</label><input type="number" class="exp-input" data-cat="3" id="e-edu"></div>
+                        <div class="field"><label>Pets (Ração/Vet)</label><input type="number" class="exp-input" data-cat="3" id="e-pet"></div>
+                        <div class="field"><label>Pensão / Ajudas</label><input type="number" class="exp-input" data-cat="3" id="e-pen"></div>
+                        <div class="field"><label>Imprevistos / Outros</label><input type="number" class="exp-input" data-cat="3" id="e-out"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-col">
+                <div class="balance-hero animate-in" style="animation-delay: 0.2s;">
+                    <span class="label">SALDO DISPONÍVEL</span>
+                    <h2 id="res-balance">R$ 0,00</h2>
+                    <div class="health-meter">
+                        <div class="meter-track"><div id="meter-fill"></div></div>
+                        <span id="health-txt">Aguardando dados...</span>
+                    </div>
+                </div>
+
+                <div class="glass-card animate-in" style="animation-delay: 0.3s;">
+                    <h2 class="card-title"><i class="fas fa-hourglass-start"></i> Acúmulo no Tempo</h2>
+                    <div class="projection-grid custom-scroll" id="proj-container"></div>
+                </div>
+
+                <div class="glass-card animate-in" style="animation-delay: 0.4s;">
+                    <h2 class="card-title"><i class="fas fa-lightbulb"></i> Insights IA</h2>
+                    <div class="insight-box" id="ins-reserva">Defina seus gastos para calcular a reserva.</div>
+                    <div class="insight-box" id="ins-compra" style="border-left-color: var(--primary);">Calculando poder de compra...</div>
+                </div>
+
+                <div class="glass-card chart-box animate-in" style="animation-delay: 0.5s;">
+                    <canvas id="financeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-creator">
+            <a href="https://wa.me/5521959025557" target="_blank" class="btn-creator-static">
+                <i class="fab fa-whatsapp"></i> Falar com o Criador
+            </a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
